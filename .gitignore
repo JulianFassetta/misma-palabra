@@ -1,8 +1,8 @@
 # Túnel del prototipo (55 MB, se baja aparte)
 cloudflared.exe
 
-# Partida guardada del prototipo: tiene los nombres de los jugadores
-estado.json
+# Partida guardada del prototipo (y su archivo temporal): tiene los nombres de los jugadores
+estado.json*
 
 # Dependencias y builds
 node_modules/
