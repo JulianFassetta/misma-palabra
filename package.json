@@ -1,0 +1,36 @@
+{
+  "name": "misma-palabra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Un juego de palabras para 2 a 4 personas: ganan cuando todas escriben la misma.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite build && vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.node.json",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "types": "wrangler types",
+    "deploy": "pnpm test && pnpm check && vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "canvas-confetti": "^1.9.4"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

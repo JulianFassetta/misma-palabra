@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "misma-palabra",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // La página, los íconos y la fuente son estáticos y no gastan pedidos del Worker.
+  // Solo /api pasa por el Worker; cualquier otra ruta (como /s/ABCD) sirve index.html.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  // Una sala = un Durable Object con su propio SQLite (los únicos que entran en el plan gratis)
+  "durable_objects": {
+    "bindings": [{ "name": "SALAS", "class_name": "Sala" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false,
+}
